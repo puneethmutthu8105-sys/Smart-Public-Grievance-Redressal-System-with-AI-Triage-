@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans text-gray-900;
+  }
+  body {
+    @apply bg-gray-50 min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-4 py-2 rounded-lg font-medium
+           hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500
+           disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-white text-gray-700 px-4 py-2 rounded-lg font-medium border border-gray-300
+           hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500
+           disabled:opacity-50 transition-colors;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white px-4 py-2 rounded-lg font-medium
+           hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500
+           disabled:opacity-50 transition-colors;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           placeholder-gray-400 bg-white;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-4;
+  }
+  .badge-critical { @apply bg-red-100 text-red-800 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-high     { @apply bg-orange-100 text-orange-800 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-medium   { @apply bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-low      { @apply bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full; }
+}
+
+/* Leaflet map height fix */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.75rem;
+}
