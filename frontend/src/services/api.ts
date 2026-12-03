@@ -33,8 +33,15 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
   return fallback
 }
 
+// In production (Vercel), set VITE_API_URL to your backend deployment URL,
+// e.g. https://your-backend.vercel.app  — the /api/v1 path is appended below.
+// When VITE_API_URL is not set the app falls back to a relative path (local dev).
+const API_BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api/v1`
+  : '/api/v1'
+
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: API_BASE,
   timeout: 30_000,
 })
 
@@ -57,7 +64,7 @@ api.interceptors.response.use(
       const user = useAuthStore.getState().user
       if (user?.refresh_token) {
         try {
-          const { data } = await axios.post('/api/v1/auth/refresh', {
+          const { data } = await axios.post(`${API_BASE}/auth/refresh`, {
             refresh_token: user.refresh_token,
           })
           useAuthStore.getState().setUser({ ...user, ...data })

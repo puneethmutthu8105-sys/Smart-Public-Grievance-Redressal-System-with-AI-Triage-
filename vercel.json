@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "projects": [
+    {
+      "name": "grievance-frontend",
+      "root": "frontend"
+    },
+    {
+      "name": "grievance-backend",
+      "root": "backend"
+    }
+  ]
+}
